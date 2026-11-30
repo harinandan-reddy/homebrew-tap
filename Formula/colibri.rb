@@ -4,7 +4,7 @@ class Colibri < Formula
   license "Apache-2.0"
 
   depends_on "libomp" if OS.mac?
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_macos do
     # Upstream ships Apple Silicon only.
@@ -28,7 +28,8 @@ class Colibri < Formula
 
   def install
     libexec.install Dir["*"]
-    (bin/"coli").write_env_script libexec/"coli", PATH: "#{formula_opt_libexec("python@3.14")/"bin"}:$PATH"
+    python_bin = formula_opt_libexec("python@3.15")/"bin"
+    (bin/"coli").write_env_script libexec/"coli", PATH: "#{python_bin}:$PATH"
   end
 
   test do
