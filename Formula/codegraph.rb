@@ -5,23 +5,23 @@ class Codegraph < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/colbymchenry/codegraph/releases/download/v1.6.5/codegraph-darwin-arm64.tar.gz"
-      sha256 "a68d71e1fd9f925b7c319a6c81cf473a28717975dccf0a3ee6d80572ca275fef"
+      url "https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-darwin-arm64.tar.gz"
+      sha256 "76ed0835ec605ee7c3542325c33af358e53f75db9280eae1eea6636f62f7542e"
     end
     on_intel do
-      url "https://github.com/colbymchenry/codegraph/releases/download/v1.6.5/codegraph-darwin-x64.tar.gz"
-      sha256 "7f5d6f8bd190687d368052ba469fc9d6b7514338d2306ec435ac5e27ec2c1d3e"
+      url "https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-darwin-x64.tar.gz"
+      sha256 "7948dfea4a74d63bfb68c700091de89dbd372e76c47ba9ce56fecb021afa430e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/colbymchenry/codegraph/releases/download/v1.6.5/codegraph-linux-arm64.tar.gz"
-      sha256 "e8835b97ef8b1b95c06ef15682d6a7c3465350fefc9d3a447c2a52da1f05247f"
+      url "https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-linux-arm64.tar.gz"
+      sha256 "bc1628a1c1aed58db08976fcbf7f297c9a166b6a112c09ca08c588549c4e4dec"
     end
     on_intel do
-      url "https://github.com/colbymchenry/codegraph/releases/download/v1.6.5/codegraph-linux-x64.tar.gz"
-      sha256 "fc217463ca176eb87247a8506736b9593049513a9bd4e29feffda11d726b3e50"
+      url "https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-linux-x64.tar.gz"
+      sha256 "55910bef8053997c5ffd0224e87d6543a498f0ad7ac320458fb33df662217a16"
     end
   end
 
