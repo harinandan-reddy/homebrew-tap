@@ -67,8 +67,33 @@ jobs:
           git push -f origin HEAD
           gh pr create --fill --base main
           gh pr merge --rebase --delete-branch
-  junie:
+  bump-sparkle:
     needs: bump-github
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # jobs merge into main one at a time
+      matrix:
+        include:
+          - { name: mcp-orchestrator, appcast: "https://mcporchestrator.app/appcast.xml" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(.github/bump-sparkle.sh ${{ matrix.name }} ${{ matrix.appcast }})
+          [ -n "$ver" ] || exit 0
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git checkout -b bump/${{ matrix.name }}-$ver
+          git commit -am "feat: ${{ matrix.name }} $ver"
+          git push -f origin HEAD
+          gh pr create --fill --base main
+          gh pr merge --rebase --delete-branch
+  junie:
+    needs: bump-sparkle
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:

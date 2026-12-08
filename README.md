@@ -98,6 +98,14 @@ A cask for [MarkText](https://github.com/marktext/marktext), a Markdown editor. 
 
 The same GitHub Actions workflow bumps the cask version and checksums automatically. Only stable releases are tracked, so release candidates are skipped.
 
+### MCP Orchestrator
+
+A cask for [MCP Orchestrator](https://mcporchestrator.app/), a native macOS app that manages MCP servers and agent skills for Claude, Cursor, Codex and other agents from one place. It needs macOS 15 (Sequoia) or newer and supports Apple Silicon and Intel. The app updates itself through Sparkle.
+
+    brew install --cask harinandan-reddy/tap/mcp-orchestrator
+
+The app is not published on GitHub, so a separate script in the same GitHub Actions workflow reads the app's Sparkle appcast to find new versions. The appcast does not include a checksum, so the script downloads the DMG and computes it.
+
 ### Multica
 
 A cask for [Multica](https://github.com/multica-ai/multica), a desktop app for managing AI agents as teammates. It needs macOS 12 (Monterey) or newer and supports Apple Silicon and Intel.
