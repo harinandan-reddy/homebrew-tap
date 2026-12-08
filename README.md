@@ -58,6 +58,14 @@ A GitHub Actions workflow checks for new SigNoz releases and bumps the formula v
 
 ## Casks
 
+### AppContext
+
+A cask for [AppContext](https://appcontext.dev/), a menu bar app that gives AI coding assistants live screenshots and logs from the iOS Simulator and Chrome, and manages MCP servers. It needs macOS 13 (Ventura) or newer and supports Apple Silicon and Intel. The app updates itself.
+
+    brew install --cask harinandan-reddy/tap/appcontext
+
+The same GitHub Actions workflow bumps the cask version and checksum automatically. The checksum comes from the digest GitHub shows for the DMG asset.
+
 ### JetBrains Junie CLI
 
 Casks for the [Junie CLI](https://www.jetbrains.com/junie), JetBrains' coding agent. They support macOS only. Each cask installs one release channel and puts a `junie` command on your PATH. The casks conflict with each other, so only one channel can be installed at a time.
