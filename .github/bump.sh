@@ -12,9 +12,21 @@ if [ -f "Casks/$1.rb" ]; then
   old=$(sed -nE 's/^  version "(.*)"/\1/p' "$f")
   [ "$old" = "$ver" ] && exit 0
   if grep -q '^  sha256 arm:' "$f"; then
-    # Two-arch cask: digests of the mac-arm64 / mac-x64 (or macos-amd64) zips/dmgs.
-    dg() { gh release view "$tag" --repo "$repo" --json assets --jq ".assets[] | select(.name | test(\"mac(os)?-$1\\\\.(zip|dmg)$\")) | .digest | sub(\"sha256:\";\"\")"; }
-    sed -i.bak -E "s/^  version \".*\"/  version \"$ver\"/; s/^(  sha256 arm: +)\".*\"/\1\"$(dg arm64)\"/; s/^( +intel: +)\".*\"/\1\"$(dg "(x64|amd64)")\"/" "$f"
+    # Two-arch cask: resolve the exact asset name for each arch from the cask's url and arch lines, then use its digest.
+    base=$(sed -nE 's|^  url ".*/([^/"]+)".*|\1|p' "$f")
+    arm=$(sed -nE 's/^  arch arm: "([^"]+)".*/\1/p' "$f")
+    intel=$(sed -nE 's/^  arch .*intel: "([^"]+)".*/\1/p' "$f")
+    dg() {
+      local n=${base//'#{version}'/$ver}
+      n=${n//'#{arch}'/$1}
+      local d
+      d=$(gh release view "$tag" --repo "$repo" --json assets --jq ".assets[] | select(.name == \"$n\") | .digest | sub(\"sha256:\";\"\")")
+      [ -n "$d" ] || { echo "no digest for release asset $n" >&2; exit 1; }
+      echo "$d"
+    }
+    arm_sum=$(dg "$arm")
+    intel_sum=$(dg "$intel")
+    sed -i.bak -E "s/^  version \".*\"/  version \"$ver\"/; s/^(  sha256 arm: +)\".*\"/\1\"$arm_sum\"/; s/^( +intel: +)\".*\"/\1\"$intel_sum\"/" "$f"
     rm -f "$f.bak"
     echo "$ver"
     exit 0
