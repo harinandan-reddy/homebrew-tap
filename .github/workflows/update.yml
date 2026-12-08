@@ -52,6 +52,7 @@ jobs:
           - { name: kanban-code, repo: langwatch/kanban-code }
           - { name: paisa, repo: ananthakumaran/paisa }
           - { name: marktext, repo: marktext/marktext }
+          - { name: appcontext, repo: appcontext-dev/AppContext-Releases }
     steps:
       - uses: actions/checkout@v4
       - name: Bump formula

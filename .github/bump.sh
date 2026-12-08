@@ -31,7 +31,11 @@ if [ -f "Casks/$1.rb" ]; then
     echo "$ver"
     exit 0
   fi
-  sum=$(gh release view "$tag" --repo "$repo" --json assets --jq '.assets[0].digest | sub("sha256:";"")')
+  # Pick the asset whose name matches the cask url, since releases may also ship zips, blockmaps or update manifests.
+  n=$(sed -nE 's|^  url ".*/([^/"]+)".*|\1|p' "$f")
+  n=${n//'#{version}'/$ver}
+  sum=$(gh release view "$tag" --repo "$repo" --json assets --jq ".assets[] | select(.name == \"$n\") | .digest | sub(\"sha256:\";\"\")")
+  [ -n "$sum" ] || { echo "no digest for release asset $n" >&2; exit 1; }
   sed -i.bak -E "s/^  version \".*\"/  version \"$ver\"/; s/^  sha256 \".*\"/  sha256 \"$sum\"/" "$f"
   rm -f "$f.bak"
   echo "$ver"
