@@ -11,8 +11,8 @@ class Colibri < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/JustVugg/colibri/releases/download/v2.3.0/colibri-v2.3.0-macos-arm64.tar.gz"
-      sha256 "979c2ee33e6e272de11769e7c96820bf1c16ca06256978f8fce35f6da8878fb3"
+      url "https://github.com/JustVugg/colibri/releases/download/v2.4.0/colibri-v2.4.0-macos-arm64.tar.gz"
+      sha256 "987a337afdf6de744b5d47ca641457ae0431c8347b12bd51aed3fc9a9f0369ef"
     end
   end
 
@@ -21,8 +21,8 @@ class Colibri < Formula
     depends_on arch: :x86_64
 
     on_intel do
-      url "https://github.com/JustVugg/colibri/releases/download/v2.3.0/colibri-v2.3.0-linux-x86_64.tar.gz"
-      sha256 "242fffa007a7fd03dc45b4f3ee9eaebc7b299e4c2fe499481c0c8c8f528de999"
+      url "https://github.com/JustVugg/colibri/releases/download/v2.4.0/colibri-v2.4.0-linux-x86_64.tar.gz"
+      sha256 "0391c357e8100bdc45c31dfa90aca9968a8012fd359171c6fd174b49ce105a76"
     end
   end
 
