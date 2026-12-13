@@ -1,9 +1,9 @@
 cask "junie@eap" do
   arch arm: "aarch64", intel: "amd64"
 
-  version "4289.2"
-  sha256 arm:   "ad17b6cd5b2ca3a51b7f2451685d9c7ab3873bcfaaeec3106989ae7a809ae490",
-         intel: "1dd153b200599763471ea0531e34d8d237fd6ddfb73a2eb8fe6cd3ef9fbd911f"
+  version "4327.2"
+  sha256 arm:   "bca6754150497880b8b240794bfb66b90970852ea92db1385c5c0d3c08800af8",
+         intel: "9c67043d0c8717100934fd308e5d333071eabd89f63ddabd9fcda20077552f42"
 
   url "https://github.com/JetBrains/junie/releases/download/#{version}/junie-eap-#{version}-macos-#{arch}.zip"
   name "Junie CLI (eap)"
