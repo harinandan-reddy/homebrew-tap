@@ -107,7 +107,7 @@ jobs:
           - { name: jbcontext, pointer: "https://download.jetbrains.com/jetbrains-context/release/version.txt" }
     steps:
       - uses: actions/checkout@v4
-      - name: Bump formula
+      - name: Bump cask
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

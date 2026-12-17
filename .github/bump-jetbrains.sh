@@ -1,23 +1,30 @@
 #!/usr/bin/env bash
-# Usage: bump-jetbrains.sh <formula-name> <version.txt url>
-# Rewrites Formula/<name>.rb to the version named by a JetBrains download.jetbrains.com version.txt pointer.
-# Every url in the formula carries the version as a path segment (/3.2.0/ or /v0.9.28.2215/). The script swaps in
-# the new version, then reads each artifact's sibling <url>.sha256 file for its checksum. No-op if up to date.
+# Usage: bump-jetbrains.sh <cask-name> <version.txt url>
+# Rewrites Casks/<name>.rb to the version named by a JetBrains download.jetbrains.com version.txt pointer.
+# The cask has one url with #{version} and #{arch}, and `sha256 arm:/intel:`. Each arch's url is built from that
+# template and its checksum read from the sibling <url>.sha256 file JetBrains publishes. No-op if up to date.
 set -euo pipefail
-f=Formula/$1.rb
+f=Casks/$1.rb
 
 new=$(curl -fsSL "$2" | tr -d '[:space:]')
 [[ $new =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "unexpected version from $2: $new" >&2; exit 1; }
-old=$(sed -nE 's#^ *url "[^"]*/v?([0-9]+(\.[0-9]+)+)/.*#\1#p' "$f" | head -1)
-[ -n "$old" ] || { echo "no version found in $f urls" >&2; exit 1; }
+old=$(sed -nE 's/^  version "(.*)"/\1/p' "$f")
 [ "$old" = "$new" ] && exit 0
 
-sed -i.bak "s/${old//./\\.}/$new/g" "$f"
-# Only urls directly followed by a sha256 line are artifacts; this skips the livecheck url.
-for url in $(awk '/^ *url "/ { u = $2 } /^ *sha256 "/ && u { gsub(/"/, "", u); print u } { if (!/^ *url "/) u = "" }' "$f"); do
-  sum=$(curl -fsSL "$url.sha256" | cut -d' ' -f1)
-  [[ $sum =~ ^[0-9a-f]{64}$ ]] || { echo "bad checksum for $url: $sum" >&2; exit 1; }
-  sed -i.bak -E "\#url \"$url\"#{n;s/sha256 \"[0-9a-f]+\"/sha256 \"$sum\"/;}" "$f"
-done
+template=$(sed -nE 's/^  url "([^"]+)"/\1/p' "$f")
+arm=$(sed -nE 's/^  arch arm: "([^"]+)".*/\1/p' "$f")
+intel=$(sed -nE 's/^  arch .*intel: "([^"]+)".*/\1/p' "$f")
+
+sum() {
+  local url=${template//\#\{version\}/$new} s
+  url=${url//\#\{arch\}/$1}
+  s=$(curl -fsSL "$url.sha256" | cut -d' ' -f1)
+  [[ $s =~ ^[0-9a-f]{64}$ ]] || { echo "bad checksum for $url: $s" >&2; exit 1; }
+  echo "$s"
+}
+arm_sum=$(sum "$arm")
+intel_sum=$(sum "$intel")
+
+sed -i.bak -E "s/^  version \".*\"/  version \"$new\"/; s/^(  sha256 arm: +)\".*\"/\1\"$arm_sum\"/; s/^( +intel: +)\".*\"/\1\"$intel_sum\"/" "$f"
 rm -f "$f.bak"
 echo "$new"
