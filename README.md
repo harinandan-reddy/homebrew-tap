@@ -36,26 +36,6 @@ A formula for [colibri](https://github.com/JustVugg/colibri), a small C engine t
 
 The same GitHub Actions workflow checks for new releases and bumps the formula version and checksums automatically.
 
-### JetBrains Air CLI
-
-A formula for the [Air CLI](https://www.jetbrains.com/air/), which connects AI coding agents such as Claude Code, Codex and Junie to JetBrains Air through a local proxy. It installs the prebuilt release binary for macOS and Linux, on ARM and Intel, and puts the `air` command on your PATH. Homebrew's `air` formula, an R code formatter, also installs an `air` command, so the two formulas conflict.
-
-    brew install harinandan-reddy/tap/air-cli
-
-Air normally updates itself by running JetBrains' install script, which always writes a second copy to `~/.local/bin/air`. That copy would then shadow the Homebrew one. To stop this, the `air` command is a small wrapper that pins Air's release track to version 3.0.0 whenever the track is unset or names a channel. Air never downgrades automatically, so a pin older than the installed version turns automatic updates off. Upgrade with `brew upgrade air-cli` rather than `air update`, because `air update` would offer to install 3.0.0 into `~/.local/bin`.
-
-The same GitHub Actions workflow reads the version that JetBrains publishes for the stable channel and bumps the formula version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
-
-### JetBrains Air Context CLI
-
-A formula for the [Air Context CLI](https://github.com/JetBrains/context), `jbcontext`, which indexes code for semantic search and serves it to AI coding agents over MCP. It installs the prebuilt release binary for macOS and Linux, on ARM and Intel.
-
-    brew install harinandan-reddy/tap/jbcontext
-
-The CLI normally downloads updates into `~/.jbcontext/versions`. Homebrew's copy never runs those builds, so the downloads would only waste space. The `jbcontext` command is a small wrapper that turns automatic updates off in the CLI's settings whenever they are on. Upgrade with `brew upgrade jbcontext` rather than `jbcontext upgrade`.
-
-The same GitHub Actions workflow reads the version that JetBrains publishes for the release channel and bumps the formula version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
-
 ### SCIP tools
 
 Formulas for the [SCIP](https://github.com/scip-code/scip) code intelligence protocol.
@@ -93,6 +73,34 @@ A cask for the release candidate channel of [cmux](https://cmux.com/), a native 
     brew install --cask harinandan-reddy/tap/cmux@rc
 
 The same GitHub Actions workflow reads the cmux RC update feed and bumps the cask version and checksums automatically. The checksums come from the digests GitHub shows for the DMG assets. The RC channel publishes builds only while a release is being prepared, so the cask can go weeks without an update.
+
+### JetBrains Air CLI
+
+A cask for the [Air CLI](https://www.jetbrains.com/air/), which connects AI coding agents such as Claude Code, Codex and Junie to JetBrains Air through a local proxy. It supports macOS on Apple Silicon and Intel and puts the `air` command on your PATH. Homebrew's `air` formula, an R code formatter, also installs an `air` command, so the cask fails to install while that formula is installed.
+
+    brew install --cask harinandan-reddy/tap/air-cli
+
+Air writes the path `~/.local/bin/air` into the agent configs it sets up, for example Claude Code's `apiKeyHelper`. The cask therefore also links `~/.local/bin/air`, and `brew uninstall` removes that link again. The Air binary is signed but not notarized, so the cask clears its quarantine flag during install; otherwise macOS kills it on launch.
+
+Air normally updates itself by running JetBrains' install script, which writes a separate copy to `~/.local/bin/air`. To stop this, the `air` command is a small wrapper that pins Air's release track to version 3.0.0 whenever the track is unset or names a channel. Air never downgrades automatically, so a pin older than the installed version turns automatic updates off. Upgrade with `brew upgrade --cask air-cli` rather than `air update`, because `air update` would offer to install 3.0.0 over the link.
+
+Before uninstalling, run `air agents remove <agent>` for each agent you set up, so their configs stop calling Air. Uninstall with `--zap` to also delete Air's data in `~/.jetbrains-central`, including stored credentials.
+
+The same GitHub Actions workflow reads the version that JetBrains publishes for the stable channel and bumps the cask version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
+
+### JetBrains Air Context CLI
+
+A cask for the [Air Context CLI](https://github.com/JetBrains/context), `jbcontext`, which indexes code for semantic search and serves it to AI coding agents over MCP. It supports macOS on Apple Silicon and Intel and puts the `jbcontext` command on your PATH.
+
+    brew install --cask harinandan-reddy/tap/jbcontext
+
+The CLI expects its command at `~/.jbcontext/bin/jbcontext`, and `jbcontext doctor` warns that it is not on your PATH until it finds it there. The cask therefore also links that path, and `brew uninstall` removes the link again.
+
+The CLI normally downloads updates into `~/.jbcontext/versions`. Homebrew's copy never runs those builds, so the downloads would only waste space. The `jbcontext` command is a small wrapper that turns automatic updates off in the CLI's settings whenever they are on. Upgrade with `brew upgrade --cask jbcontext` rather than `jbcontext upgrade`.
+
+Before uninstalling, run `jbcontext remove-agent` so your agents stop calling it. Uninstall with `--zap` to also delete `~/.jbcontext`, which holds the CLI's settings, credentials and local indexes.
+
+The same GitHub Actions workflow reads the version that JetBrains publishes for the release channel and bumps the cask version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
 
 ### JetBrains Junie CLI
 
