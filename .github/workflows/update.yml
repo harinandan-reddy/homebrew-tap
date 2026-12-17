@@ -93,8 +93,34 @@ jobs:
           git push -f origin HEAD
           gh pr create --fill --base main
           gh pr merge --rebase --delete-branch
-  junie:
+  bump-jetbrains:
     needs: bump-sparkle
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # jobs merge into main one at a time
+      matrix:
+        include:
+          - { name: air-cli, pointer: "https://download.jetbrains.com/air-cli/stable/version.txt" }
+          - { name: jbcontext, pointer: "https://download.jetbrains.com/jetbrains-context/release/version.txt" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(.github/bump-jetbrains.sh ${{ matrix.name }} ${{ matrix.pointer }})
+          [ -n "$ver" ] || exit 0
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git checkout -b bump/${{ matrix.name }}-$ver
+          git commit -am "feat: ${{ matrix.name }} $ver"
+          git push -f origin HEAD
+          gh pr create --fill --base main
+          gh pr merge --rebase --delete-branch
+  junie:
+    needs: bump-jetbrains
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
