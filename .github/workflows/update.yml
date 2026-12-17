@@ -44,6 +44,7 @@ jobs:
           - { name: scip, repo: scip-code/scip }
           - { name: scip-java, repo: scip-code/scip-java }
           - { name: cc-sessions, repo: chronologos/cc-sessions }
+          - { name: clampshell, repo: harinandan-reddy/clampshell }
           - { name: codegraph, repo: colbymchenry/codegraph }
           - { name: launchyard, repo: jayhickey/Launchyard }
           - { name: multica-desktop, repo: multica-ai/multica }
