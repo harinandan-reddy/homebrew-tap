@@ -12,6 +12,14 @@ A formula for [cc-sessions](https://github.com/chronologos/cc-sessions), a fast 
 
 The same GitHub Actions workflow checks for new releases and bumps the formula version and checksums automatically.
 
+### clampshell
+
+A formula for [clampshell](https://github.com/harinandan-reddy/clampshell), a command line tool that keeps an external display in a mode its cable and adapter can actually carry, for example no more than 120 Hz and 10-bit on a TV behind a USB-C to HDMI adapter. It installs the prebuilt release for Apple silicon Macs with shell completions, and `brew services start clampshell` runs its watcher at login.
+
+    brew install harinandan-reddy/tap/clampshell
+
+The same GitHub Actions workflow checks for new releases and bumps the formula version and checksum automatically.
+
 ### codegraph
 
 A formula for [codegraph](https://github.com/colbymchenry/codegraph), a local code knowledge graph that AI coding agents query instead of searching files. It installs the prebuilt release bundle, which includes its own Node runtime, for macOS and Linux on ARM and Intel.
