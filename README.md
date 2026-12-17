@@ -28,6 +28,26 @@ A formula for [colibri](https://github.com/JustVugg/colibri), a small C engine t
 
 The same GitHub Actions workflow checks for new releases and bumps the formula version and checksums automatically.
 
+### JetBrains Air CLI
+
+A formula for the [Air CLI](https://www.jetbrains.com/air/), which connects AI coding agents such as Claude Code, Codex and Junie to JetBrains Air through a local proxy. It installs the prebuilt release binary for macOS and Linux, on ARM and Intel, and puts the `air` command on your PATH. Homebrew's `air` formula, an R code formatter, also installs an `air` command, so the two formulas conflict.
+
+    brew install harinandan-reddy/tap/air-cli
+
+Air normally updates itself by running JetBrains' install script, which always writes a second copy to `~/.local/bin/air`. That copy would then shadow the Homebrew one. To stop this, the `air` command is a small wrapper that pins Air's release track to version 3.0.0 whenever the track is unset or names a channel. Air never downgrades automatically, so a pin older than the installed version turns automatic updates off. Upgrade with `brew upgrade air-cli` rather than `air update`, because `air update` would offer to install 3.0.0 into `~/.local/bin`.
+
+The same GitHub Actions workflow reads the version that JetBrains publishes for the stable channel and bumps the formula version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
+
+### JetBrains Air Context CLI
+
+A formula for the [Air Context CLI](https://github.com/JetBrains/context), `jbcontext`, which indexes code for semantic search and serves it to AI coding agents over MCP. It installs the prebuilt release binary for macOS and Linux, on ARM and Intel.
+
+    brew install harinandan-reddy/tap/jbcontext
+
+The CLI normally downloads updates into `~/.jbcontext/versions`. Homebrew's copy never runs those builds, so the downloads would only waste space. The `jbcontext` command is a small wrapper that turns automatic updates off in the CLI's settings whenever they are on. Upgrade with `brew upgrade jbcontext` rather than `jbcontext upgrade`.
+
+The same GitHub Actions workflow reads the version that JetBrains publishes for the release channel and bumps the formula version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
+
 ### SCIP tools
 
 Formulas for the [SCIP](https://github.com/scip-code/scip) code intelligence protocol.
