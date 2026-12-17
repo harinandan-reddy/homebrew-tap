@@ -58,6 +58,14 @@ A cask for [AppContext](https://appcontext.dev/), a menu bar app that gives AI c
 
 The same GitHub Actions workflow bumps the cask version and checksum automatically. The checksum comes from the digest GitHub shows for the DMG asset.
 
+### cmux RC
+
+A cask for the release candidate channel of [cmux](https://cmux.com/), a native macOS terminal with vertical tabs and notifications for AI coding agents. It needs macOS 14 (Sonoma) or newer and supports Apple Silicon and Intel. The app is installed as `cmux RC.app` and the command line tool is linked as `cmux-rc`, so it can sit next to a stable cmux install. The app updates itself.
+
+    brew install --cask harinandan-reddy/tap/cmux@rc
+
+The same GitHub Actions workflow reads the cmux RC update feed and bumps the cask version and checksums automatically. The checksums come from the digests GitHub shows for the DMG assets. The RC channel publishes builds only while a release is being prepared, so the cask can go weeks without an update.
+
 ### JetBrains Junie CLI
 
 Casks for the [Junie CLI](https://www.jetbrains.com/junie), JetBrains' coding agent. They support macOS only. Each cask installs one release channel and puts a `junie` command on your PATH. The casks conflict with each other, so only one channel can be installed at a time.
