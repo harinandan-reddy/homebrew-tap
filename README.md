@@ -50,6 +50,8 @@ Air writes the path `~/.local/bin/air` into the agent configs it sets up, for ex
 
 Running `air update` by hand replaces this link with a separate copy of Air. If that happens, delete the copy and create the link again.
 
+`brew uninstall` can't remove files from your home directory. Run `air uninstall` first: it removes Air's configuration from your agents, its data in `~/.jetbrains-central` and the `~/.local/bin/air` link, but leaves Homebrew's files alone. Then run `brew uninstall air-cli`.
+
 The same GitHub Actions workflow reads the version that JetBrains publishes for the stable channel and bumps the formula version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
 
 ### JetBrains Air Context CLI
@@ -63,6 +65,8 @@ The CLI normally downloads updates into `~/.jbcontext/versions`. Homebrew's copy
 The CLI expects its command at `~/.jbcontext/bin/jbcontext`, and `jbcontext doctor` warns that it is not on your PATH until it finds it there. After installing, link it to the Homebrew wrapper:
 
     mkdir -p ~/.jbcontext/bin && ln -sf "$(brew --prefix)/bin/jbcontext" ~/.jbcontext/bin/jbcontext
+
+The CLI has no uninstall command, and `brew uninstall` can't remove files from your home directory. To remove everything, run `jbcontext remove-agent` to take it out of your agents, then `brew uninstall jbcontext`, then `rm -rf ~/.jbcontext` to delete the link, settings, credentials and local indexes.
 
 The same GitHub Actions workflow reads the version that JetBrains publishes for the release channel and bumps the formula version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
 

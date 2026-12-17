@@ -54,6 +54,9 @@ class AirCli < Formula
       Air writes ~/.local/bin/air into agent configs (such as Claude Code's
       apiKeyHelper), so link it to the Homebrew wrapper:
         mkdir -p ~/.local/bin && ln -sf #{HOMEBREW_PREFIX}/bin/air ~/.local/bin/air
+
+      To uninstall, run `air uninstall` (removes the link, agent configs and data),
+      then `brew uninstall air-cli`.
     EOS
   end
 

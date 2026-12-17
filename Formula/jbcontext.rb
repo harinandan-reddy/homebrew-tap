@@ -50,6 +50,9 @@ class Jbcontext < Formula
       jbcontext expects its command at ~/.jbcontext/bin, so link it to the
       Homebrew wrapper:
         mkdir -p ~/.jbcontext/bin && ln -sf #{HOMEBREW_PREFIX}/bin/jbcontext ~/.jbcontext/bin/jbcontext
+
+      To uninstall, run `jbcontext remove-agent`, then `brew uninstall jbcontext`
+      and `rm -rf ~/.jbcontext` (removes the link, settings and credentials).
     EOS
   end
 
