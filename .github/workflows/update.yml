@@ -77,6 +77,7 @@ jobs:
       matrix:
         include:
           - { name: mcp-orchestrator, appcast: "https://mcporchestrator.app/appcast.xml" }
+          - { name: cmux@rc, appcast: "https://files.cmux.com/rc/appcast-arm64.xml" }
     steps:
       - uses: actions/checkout@v4
       - name: Bump cask

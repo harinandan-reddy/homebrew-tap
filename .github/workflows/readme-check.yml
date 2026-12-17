@@ -8,7 +8,7 @@ jobs:
       - run: |
           rc=0
           for f in Casks/*.rb Formula/*.rb; do
-            n=$(basename "$f" .rb); n=${n%%@*}
+            n=$(basename "$f" .rb)
             grep -qE "tap/$n([^a-zA-Z0-9@-]|$)" README.md || { echo "README missing: $n"; rc=1; }
           done
           exit $rc
