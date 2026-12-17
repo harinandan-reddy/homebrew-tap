@@ -4,14 +4,6 @@ Personal Homebrew tap. Add it once with `brew tap harinandan-reddy/tap`, or use 
 
 ## Formulae
 
-### abtop
-
-A formula for [abtop](https://github.com/graykode/abtop), a terminal monitor like htop for AI coding agents. It shows Claude Code and Codex CLI sessions, token use, context window, rate limits, and open ports. It installs the prebuilt release binary for macOS and Linux on ARM and Intel.
-
-    brew install harinandan-reddy/tap/abtop
-
-The same GitHub Actions workflow checks for new releases and bumps the formula version and checksums automatically.
-
 ### cc-sessions
 
 A formula for [cc-sessions](https://github.com/chronologos/cc-sessions), a fast command line tool that lists and resumes Claude Code sessions across all projects. It installs the prebuilt release binary for macOS and Linux. Upstream ships only an ARM build for macOS, so Intel Macs run it under Rosetta.
