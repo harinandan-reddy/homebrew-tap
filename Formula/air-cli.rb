@@ -50,6 +50,10 @@ class AirCli < Formula
       The `air` wrapper pins Air's release track to 3.0.0 so Air never installs
       updates into ~/.local/bin. Upgrade with `brew upgrade air-cli` instead of
       `air update`.
+
+      Air writes ~/.local/bin/air into agent configs (such as Claude Code's
+      apiKeyHelper), so link it to the Homebrew wrapper:
+        mkdir -p ~/.local/bin && ln -sf #{HOMEBREW_PREFIX}/bin/air ~/.local/bin/air
     EOS
   end
 

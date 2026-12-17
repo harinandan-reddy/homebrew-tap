@@ -46,6 +46,10 @@ class Jbcontext < Formula
     <<~EOS
       The `jbcontext` wrapper turns off the CLI's automatic updates.
       Upgrade with `brew upgrade jbcontext` instead of `jbcontext upgrade`.
+
+      jbcontext expects its command at ~/.jbcontext/bin, so link it to the
+      Homebrew wrapper:
+        mkdir -p ~/.jbcontext/bin && ln -sf #{HOMEBREW_PREFIX}/bin/jbcontext ~/.jbcontext/bin/jbcontext
     EOS
   end
 

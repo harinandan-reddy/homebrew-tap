@@ -44,6 +44,12 @@ A formula for the [Air CLI](https://www.jetbrains.com/air/), which connects AI c
 
 Air normally updates itself by running JetBrains' install script, which always writes a second copy to `~/.local/bin/air`. That copy would then shadow the Homebrew one. To stop this, the `air` command is a small wrapper that pins Air's release track to version 3.0.0 whenever the track is unset or names a channel. Air never downgrades automatically, so a pin older than the installed version turns automatic updates off. Upgrade with `brew upgrade air-cli` rather than `air update`, because `air update` would offer to install 3.0.0 into `~/.local/bin`.
 
+Air writes the path `~/.local/bin/air` into the agent configs it sets up, for example Claude Code's `apiKeyHelper`, whatever path Air was installed at. Homebrew can't create files in your home directory, so after installing, link that path to the Homebrew wrapper:
+
+    mkdir -p ~/.local/bin && ln -sf "$(brew --prefix)/bin/air" ~/.local/bin/air
+
+Running `air update` by hand replaces this link with a separate copy of Air. If that happens, delete the copy and create the link again.
+
 The same GitHub Actions workflow reads the version that JetBrains publishes for the stable channel and bumps the formula version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
 
 ### JetBrains Air Context CLI
@@ -53,6 +59,10 @@ A formula for the [Air Context CLI](https://github.com/JetBrains/context), `jbco
     brew install harinandan-reddy/tap/jbcontext
 
 The CLI normally downloads updates into `~/.jbcontext/versions`. Homebrew's copy never runs those builds, so the downloads would only waste space. The `jbcontext` command is a small wrapper that turns automatic updates off in the CLI's settings whenever they are on. Upgrade with `brew upgrade jbcontext` rather than `jbcontext upgrade`.
+
+The CLI expects its command at `~/.jbcontext/bin/jbcontext`, and `jbcontext doctor` warns that it is not on your PATH until it finds it there. After installing, link it to the Homebrew wrapper:
+
+    mkdir -p ~/.jbcontext/bin && ln -sf "$(brew --prefix)/bin/jbcontext" ~/.jbcontext/bin/jbcontext
 
 The same GitHub Actions workflow reads the version that JetBrains publishes for the release channel and bumps the formula version and checksums automatically. The checksums come from the `.sha256` files JetBrains publishes next to each download.
 
