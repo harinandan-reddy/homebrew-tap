@@ -1,26 +1,26 @@
 class SignozMcpServer < Formula
   desc "MCP Server for SigNoz"
   homepage "https://github.com/SigNoz/signoz-mcp-server"
-  version "1.1.1"
+  version "1.2.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/SigNoz/signoz-mcp-server/releases/download/v#{version}/signoz-mcp-server_darwin_arm64.tar.gz"
-      sha256 "334a992b752f679b822e89aa2cc5a6f62647bf5189f725aefec082435fdfa518"
+      sha256 "df0a37f778c097c755d78f8998c4719c10c85572fb4fb31ad457733c7ddac197"
     else
       url "https://github.com/SigNoz/signoz-mcp-server/releases/download/v#{version}/signoz-mcp-server_darwin_amd64.tar.gz"
-      sha256 "6718b68f404355ce950b67f1575f7310be4ebafcd0fd0a5aa131a648b635fd04"
+      sha256 "0f135b45be84d6236f838285b214eca5451cc5f5137724a14caf20382cafbe64"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/SigNoz/signoz-mcp-server/releases/download/v#{version}/signoz-mcp-server_linux_arm64.tar.gz"
-      sha256 "3cc58539a2a30fcb6f9b8fce78c981f5941f38993e4743c075acbd1ae2d83954"
+      sha256 "d4bc7be361a656ffaf7dd768436dc3c187bdba763e1593943363eae8a75335a9"
     else
       url "https://github.com/SigNoz/signoz-mcp-server/releases/download/v#{version}/signoz-mcp-server_linux_amd64.tar.gz"
-      sha256 "3be5563d5dbe911d99e8220d8b84d2fea8a4d1179018b92426d35c68d1a04631"
+      sha256 "76c05a0cadaa42f0775552e1c750a2d8b3126f39da2e40c94c25d648156f47a1"
     end
   end
 
