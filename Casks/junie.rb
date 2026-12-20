@@ -1,9 +1,9 @@
 cask "junie" do
   arch arm: "aarch64", intel: "amd64"
 
-  version "4289.3"
-  sha256 arm:   "63d1a5728d2e11b85a76911f8eb746dacaabbc516c3f2f5a1d4e02aeaa434806",
-         intel: "599f48c72fb7fc6571666e7a924ef1818c3579fe8f3ad7ac270553d283568888"
+  version "4327.8"
+  sha256 arm:   "fdf70c695aaa1df2a999663aa535fef3c852c8c218f30c73b66fcae16a127a0c",
+         intel: "66f016f873feba0711726900e5e949f79534c5fe981ad22f1778a43d43dfca2d"
 
   url "https://github.com/JetBrains/junie/releases/download/#{version}/junie-release-#{version}-macos-#{arch}.zip"
   name "Junie CLI (release)"
