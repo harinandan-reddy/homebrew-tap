@@ -1,9 +1,9 @@
 cask "paisa" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.8.1"
-  sha256 arm:   "0c3fb2fad86e7c610950d4207c67d3f3c0151b57b6b8fd771a7bdb4e103241cc",
-         intel: "552a9d3c0347012673c431e30a4e4523d9c568a37ca57c956910845c97f95c09"
+  version "0.8.2"
+  sha256 arm:   "7571c82538ecff08bd3812b06a6978614545acde05de2798362d7a7f55d9043a",
+         intel: "577018c2ec0266d6541c293fa1684653bb134095eb25ab16998e36189899a19d"
 
   url "https://github.com/ananthakumaran/paisa/releases/download/v#{version}/paisa-app-macos-#{arch}.dmg"
   name "Paisa"
