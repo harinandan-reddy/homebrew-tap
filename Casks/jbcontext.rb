@@ -1,9 +1,9 @@
 cask "jbcontext" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.9.28.2215"
-  sha256 arm:   "9f5866a215f8f7b32c456054fc6e5f8b963c267505b9807627b4f80fca6e6357",
-         intel: "6536e8caab6e6d8666d01f6d9809604fd12125cc921e5b60a3668731d9bbcfa7"
+  version "0.9.29.2276"
+  sha256 arm:   "ea2ad03e909e20563959e9f3782f2f1e8685104162f6c35ed95d80172569c3b2",
+         intel: "aa3352aec8dc08a0f7499cf1a0cc36a9499ad9b8045f45245d7747f696edeb7f"
 
   url "https://download.jetbrains.com/jetbrains-context/builds/v#{version}/context-native-macos-#{arch}-#{version}"
   name "Air Context CLI"
