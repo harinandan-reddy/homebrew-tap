@@ -1,9 +1,9 @@
 cask "air-cli" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "3.2.0"
-  sha256 arm:   "ee6ce3b73ad1e5fb0392e7095a0aefa8bb00b850aab53772c81e5a3cee36d9bc",
-         intel: "9eaf944715a71d99905253cc1605618c361770666775e09d8af98679411fbe60"
+  version "3.3.0"
+  sha256 arm:   "3021bf4ea9da5d444bed64ed9bbe27e6b28c47644391309a084aab9c6f420b02",
+         intel: "bca2139f6c967c457ca36eaf632ebd678ed8ab47dbf39e1e3687d10bd3101252"
 
   url "https://download.jetbrains.com/air-cli/#{version}/air-cli_#{version}_darwin_#{arch}.tar.gz"
   name "Air CLI"
