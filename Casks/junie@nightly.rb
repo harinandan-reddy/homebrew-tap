@@ -1,9 +1,9 @@
 cask "junie@nightly" do
   arch arm: "aarch64", intel: "amd64"
 
-  version "4390.1"
-  sha256 arm:   "561683f07db5a830d568d7ce6c585691d6b9d395b867f670811f39670f2f393d",
-         intel: "fa9123f70059e5d5e90c4da9347082934a14ecade9ab87400d7e34664f8f1771"
+  version "4433.1"
+  sha256 arm:   "b6fd61bd9711070704e2c921468ff6f0ac96fb10803da6e9e719c12ed27c2fd2",
+         intel: "afc0dea7f0db17dda45abbda83fee16c2a39b9269ab3d6bb8074e11c7794953c"
 
   url "https://github.com/JetBrains/junie/releases/download/#{version}/junie-nightly-#{version}-macos-#{arch}.zip"
   name "Junie CLI (nightly)"
